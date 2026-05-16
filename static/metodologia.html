@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodologia · Calculadora de Nicotina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <span class="mark">◓ nicostack</span>
+    <nav>
+      <a href="/">Calculadora</a>
+      <a href="/metodologia" class="active">Metodologia</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <p class="kicker">Como os números são calculados</p>
+    <h1>Metodologia</h1>
+    <p>Esta calculadora converte qualquer forma de consumo para uma unidade
+      comum — <strong>nicotina bruta em miligramas (mg)</strong> — e a partir
+      dela re-expressa o consumo nas outras categorias. "Bruta" significa o
+      total de nicotina contido no produto, não a fração efetivamente
+      absorvida pelo organismo.</p>
+
+    <h2>1. Tabaco enrolado</h2>
+    <p>O padrão adotado é um cigarro fino enrolado à mão com seda 1/4 e filtro
+      longo de aproximadamente 15 mm.</p>
+    <table>
+      <tr><th>Parâmetro</th><th>Valor</th></tr>
+      <tr><td>Comprimento útil de tabaco</td><td>~63 mm</td></tr>
+      <tr><td>Diâmetro do cigarro fino</td><td>~5,5–6 mm</td></tr>
+      <tr><td>Volume de tabaco (cilindro π·r²·h)</td><td>~1,55 cm³</td></tr>
+      <tr><td>Densidade do tabaco picado solto</td><td>~0,35 g/cm³</td></tr>
+      <tr><td>Massa de tabaco por cigarro</td><td>~0,54 g</td></tr>
+      <tr><td>Teor de nicotina (tabaco natural suave)</td><td>~14 mg/g</td></tr>
+      <tr><td><strong>Nicotina bruta por cigarro</strong></td><td><strong>8 mg</strong></td></tr>
+    </table>
+    <p>O valor de 8 mg vem da massa de tabaco (~0,54 g) multiplicada pelo teor
+      de um tabaco claro e sem aditivos (~14 mg/g). O teor médio reportado pelo
+      CDC considerando todas as marcas é mais alto (19,2 mg/g); aqui usamos a
+      faixa de tabacos naturais suaves.</p>
+
+    <h2>2. Cigarro industrializado</h2>
+    <table>
+      <tr><th>Parâmetro</th><th>Valor</th></tr>
+      <tr><td>Nicotina bruta por cigarro</td><td>10 mg (média CDC: 10,2 mg)</td></tr>
+      <tr><td>Cigarros por maço</td><td>20</td></tr>
+      <tr><td>Nicotina bruta por maço</td><td>~200 mg</td></tr>
+    </table>
+
+    <h2>3. Vape — pod descartável de 10.000 puffs</h2>
+    <p>Para todas as conversões envolvendo vape, assume-se um pod descartável
+      típico de 10.000 puffs.</p>
+    <table>
+      <tr><th>Parâmetro</th><th>Valor</th></tr>
+      <tr><td>Volume de juice</td><td>~20 mL</td></tr>
+      <tr><td>Concentração de nicotina (NicSalt)</td><td>20 mg/mL</td></tr>
+      <tr><td>Nicotina bruta total no pod</td><td>400 mg</td></tr>
+      <tr><td>Nicotina por puff</td><td>0,04 mg</td></tr>
+    </table>
+    <p>A concentração de 20 mg/mL é a mais comum no Brasil para pods nessa
+      faixa de puffs e foi fixada nesta calculadora. Pods de 50 mg/mL existem
+      e dobram os valores de nicotina.</p>
+    <p>Quando o vape é a categoria de origem, o usuário informa quantos puffs
+      o seu dispositivo tem e em quantos dias o consome. A nicotina por puff
+      continua sendo 0,04 mg — derivada do pod de referência (400 mg ÷ 10.000).</p>
+
+    <h2>4. Fórmulas de conversão</h2>
+
+    <h3>Base diária de nicotina</h3>
+    <p>Tudo é primeiro reduzido a miligramas de nicotina bruta por dia:</p>
+    <div class="formula">enrolado:        nic_dia = qtd_dia × 8 mg
+industrializado: nic_dia = qtd_dia × 10 mg
+vape:            nic_dia = (puffs_totais ÷ dias) × 0,04 mg</div>
+
+    <h3>Conversão de frequência para base diária</h3>
+    <div class="formula">por dia    → qtd_dia = quantidade
+por semana → qtd_dia = quantidade ÷ 7
+por mês    → qtd_dia = quantidade ÷ 30</div>
+
+    <h3>Da nicotina diária para as equivalências</h3>
+    <div class="formula">cigarros enrolados   = nic_dia ÷ 8
+cigarros industrializados = nic_dia ÷ 10
+maços                = cigarros_industrializados ÷ 20
+pods de vape (10k)   = nic_dia ÷ 400
+puffs                = nic_dia ÷ 0,04</div>
+    <p>Os valores mensais usam um mês padrão de 30 dias
+      (<code>valor_mes = valor_dia × 30</code>).</p>
+
+    <h2>5. Exemplos de referência</h2>
+    <table>
+      <tr><th>Perfil</th><th>Nicotina/mês</th><th>Maços/mês</th><th>Pods/mês</th></tr>
+      <tr><td>1 enrolado por dia</td><td>240 mg</td><td>1,2</td><td>0,6</td></tr>
+      <tr><td>1 maço industrializado por dia</td><td>6.000 mg</td><td>30</td><td>15</td></tr>
+      <tr><td>Vape 10k puffs a cada 10 dias</td><td>1.200 mg</td><td>6</td><td>3</td></tr>
+    </table>
+
+    <h2>6. Limitações e contexto de risco</h2>
+    <p>Estes números servem para comparar <em>quantidade de nicotina</em> entre
+      formas de consumo. Eles não dizem que uma forma é "segura" — apenas
+      traduzem o consumo de uma unidade para outra. Alguns pontos importantes:</p>
+    <ul>
+      <li>A calculadora trabalha com nicotina <strong>bruta</strong>. A fração
+        absorvida pelo corpo é bem menor e varia com o padrão de tragada.</li>
+      <li>Não existe nível seguro: a fumaça do cigarro contém alcatrão,
+        monóxido de carbono e substâncias cancerígenas mesmo em doses baixas.</li>
+      <li>O vapor do vape contém um conjunto diferente de substâncias —
+        compostos como formaldeído, acroleína e traços de metais — então a
+        equivalência é só de nicotina, não de risco global.</li>
+      <li>A nicotina em sal (NicSalt) é absorvida mais rápido, o que tende a
+        favorecer a dependência.</li>
+      <li>O risco mais concreto no consumo ocasional costuma ser a escalada
+        gradual da frequência ao longo do tempo.</li>
+      <li>Os parâmetros são estimativas baseadas em médias de mercado e
+        literatura; produtos específicos variam.</li>
+    </ul>
+
+    <a href="/" class="back-link">← Voltar para a calculadora</a>
+  </main>
+
+  <footer>
+    <span>Estimativas com fins informativos · não substitui orientação médica</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Equivalência de Nicotina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <span class="mark">◓ nicostack</span>
+    <nav>
+      <a href="/" class="active">Calculadora</a>
+      <a href="/metodologia">Metodologia</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="kicker">Equivalência de nicotina bruta</p>
+      <h1>O que você<br>está fumando?</h1>
+      <p class="sub">Escolha o que você consome, informe a quantidade e veja
+        o equivalente nas outras formas — por dia e por mês.</p>
+    </section>
+
+    <!-- Seleção de categoria -->
+    <section class="cards" id="cards">
+      <button class="card" data-cat="enrolado">
+        <span class="card-ico">🚬</span>
+        <span class="card-title">Tabaco enrolado</span>
+        <span class="card-desc">Cigarros que você enrola à mão</span>
+      </button>
+      <button class="card" data-cat="industrializado">
+        <span class="card-ico">📦</span>
+        <span class="card-title">Cigarro industrializado</span>
+        <span class="card-desc">Cigarro de maço, comprado pronto</span>
+      </button>
+      <button class="card" data-cat="vape">
+        <span class="card-ico">💨</span>
+        <span class="card-title">Vape</span>
+        <span class="card-desc">Pod descartável, contado em puffs</span>
+      </button>
+    </section>
+
+    <!-- Formulário dinâmico -->
+    <section class="panel hidden" id="formPanel">
+      <div class="panel-head">
+        <h2 id="formTitle"></h2>
+        <button class="link-btn" id="trocarBtn">trocar categoria</button>
+      </div>
+
+      <!-- Formulário cigarros (enrolado / industrializado) -->
+      <div class="form-block hidden" id="formCigarro">
+        <label class="field">
+          <span>Quantos cigarros você fuma?</span>
+          <input type="number" id="cigQtd" min="0" step="1" placeholder="ex: 1">
+        </label>
+        <label class="field">
+          <span>Nesse período</span>
+          <select id="cigFreq">
+            <option value="dia">Por dia</option>
+            <option value="semana">Por semana</option>
+            <option value="mes">Por mês</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Formulário vape -->
+      <div class="form-block hidden" id="formVape">
+        <label class="field">
+          <span>Quantos puffs tem o seu vape?</span>
+          <input type="number" id="vapePuffs" min="0" step="100" placeholder="ex: 10000">
+        </label>
+        <label class="field">
+          <span>Em quantos dias você consome tudo?</span>
+          <input type="number" id="vapeDias" min="0" step="1" placeholder="ex: 10">
+        </label>
+        <p class="hint">Concentração assumida: 20 mg/mL (padrão mais comum no Brasil).</p>
+      </div>
+
+      <button class="calc-btn" id="calcBtn">Calcular equivalência</button>
+      <p class="error hidden" id="errorMsg"></p>
+    </section>
+
+    <!-- Resultados -->
+    <section class="results hidden" id="results">
+      <p class="kicker" id="resultKicker"></p>
+      <div class="result-grid" id="resultGrid"></div>
+      <p class="nic-bruta-note" id="nicBrutaNote"></p>
+      <p class="disclaimer">
+        Os valores representam <strong>nicotina bruta</strong> (total contida no
+        produto), não a quantidade absorvida pelo corpo. São estimativas com
+        fins comparativos — não há nível seguro de consumo de nicotina.
+        <a href="/metodologia">Ver metodologia →</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Estimativas com fins informativos · não substitui orientação médica</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
