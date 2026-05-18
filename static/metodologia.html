@@ -1,8 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLT24D22SH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XLT24D22SH');
+  </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Metodologia · Calculadora de Nicotina</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,120 +21,325 @@
   <div class="grain"></div>
 
   <header class="topbar">
-    <span class="mark">◓ nicostack</span>
-    <nav>
-      <a href="/">Calculadora</a>
-      <a href="/metodologia" class="active">Metodologia</a>
-    </nav>
+    <div class="topbar-left">
+      <span class="mark">◓ nicotine calculator</span>
+      <nav>
+        <a href="/" data-i18n="nav_calc">Calculadora</a>
+        <a href="/metodologia" class="active" data-i18n="nav_method">Metodologia</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <label class="lang-select">
+        <span class="sr-only" data-i18n="lang_label">Idioma</span>
+        <select id="langDropdown" aria-label="Idioma">
+          <option value="pt">PT</option>
+          <option value="en">EN</option>
+        </select>
+      </label>
+    </div>
   </header>
 
   <main class="doc">
-    <p class="kicker">Como os números são calculados</p>
-    <h1>Metodologia</h1>
-    <p>Esta calculadora converte qualquer forma de consumo para uma unidade
-      comum — <strong>nicotina bruta em miligramas (mg)</strong> — e a partir
-      dela re-expressa o consumo nas outras categorias. "Bruta" significa o
-      total de nicotina contido no produto, não a fração efetivamente
-      absorvida pelo organismo.</p>
+    <!-- ========================== PORTUGUÊS ========================== -->
+    <div data-lang="pt">
+      <p class="kicker">Como os números são calculados</p>
+      <h1>Metodologia</h1>
+      <p>Esta calculadora converte qualquer forma de consumo para uma unidade
+        comum — <strong>nicotina bruta em miligramas (mg)</strong> — e a partir
+        dela re-expressa o consumo nas outras categorias. "Bruta" significa o
+        total de nicotina contido no produto, não a fração efetivamente
+        absorvida pelo organismo.</p>
 
-    <h2>1. Tabaco enrolado</h2>
-    <p>O padrão adotado é um cigarro fino enrolado à mão com seda 1/4 e filtro
-      longo de aproximadamente 15 mm.</p>
-    <table>
-      <tr><th>Parâmetro</th><th>Valor</th></tr>
-      <tr><td>Comprimento útil de tabaco</td><td>~63 mm</td></tr>
-      <tr><td>Diâmetro do cigarro fino</td><td>~5,5–6 mm</td></tr>
-      <tr><td>Volume de tabaco (cilindro π·r²·h)</td><td>~1,55 cm³</td></tr>
-      <tr><td>Densidade do tabaco picado solto</td><td>~0,35 g/cm³</td></tr>
-      <tr><td>Massa de tabaco por cigarro</td><td>~0,54 g</td></tr>
-      <tr><td>Teor de nicotina (tabaco natural suave)</td><td>~14 mg/g</td></tr>
-      <tr><td><strong>Nicotina bruta por cigarro</strong></td><td><strong>8 mg</strong></td></tr>
-    </table>
-    <p>O valor de 8 mg vem da massa de tabaco (~0,54 g) multiplicada pelo teor
-      de um tabaco claro e sem aditivos (~14 mg/g). O teor médio reportado pelo
-      CDC considerando todas as marcas é mais alto (19,2 mg/g); aqui usamos a
-      faixa de tabacos naturais suaves.</p>
+      <h2>1. Tabaco enrolado</h2>
+      <p>O padrão adotado é um cigarro fino enrolado à mão com seda 1/4 e
+        filtro longo de aproximadamente 15 mm.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Parâmetro</th><th>Valor</th></tr>
+          <tr><td>Comprimento útil de tabaco</td><td>~63 mm</td></tr>
+          <tr><td>Diâmetro do cigarro fino</td><td>~5,5–6 mm</td></tr>
+          <tr><td>Volume de tabaco (cilindro π·r²·h)</td><td>~1,55 cm³</td></tr>
+          <tr><td>Densidade do tabaco picado solto</td><td>~0,35 g/cm³</td></tr>
+          <tr><td>Massa de tabaco por cigarro</td><td>~0,54 g</td></tr>
+          <tr><td>Teor de nicotina (tabaco natural suave)</td><td>~14 mg/g</td></tr>
+          <tr><td><strong>Nicotina bruta por cigarro</strong></td><td><strong>8 mg</strong></td></tr>
+          <tr><td>Pacote de tabaco (referência)</td><td>20 g</td></tr>
+        </table>
+      </div>
+      <p>O valor de 8 mg vem da massa de tabaco (~0,54 g) multiplicada pelo teor
+        de um tabaco claro e sem aditivos (~14 mg/g). O teor médio reportado pelo
+        CDC considerando todas as marcas é mais alto (19,2 mg/g); aqui usamos a
+        faixa de tabacos naturais suaves. O pacote de 20 g é usado para estimar
+        "pacotes/mês" no resultado.</p>
 
-    <h2>2. Cigarro industrializado</h2>
-    <table>
-      <tr><th>Parâmetro</th><th>Valor</th></tr>
-      <tr><td>Nicotina bruta por cigarro</td><td>10 mg (média CDC: 10,2 mg)</td></tr>
-      <tr><td>Cigarros por maço</td><td>20</td></tr>
-      <tr><td>Nicotina bruta por maço</td><td>~200 mg</td></tr>
-    </table>
+      <h2>2. Cigarro industrializado</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Parâmetro</th><th>Valor</th></tr>
+          <tr><td>Nicotina bruta por cigarro</td><td>10 mg (média CDC: 10,2 mg)</td></tr>
+          <tr><td>Cigarros por maço</td><td>20</td></tr>
+          <tr><td>Nicotina bruta por maço</td><td>~200 mg</td></tr>
+        </table>
+      </div>
 
-    <h2>3. Vape — pod descartável de 10.000 puffs</h2>
-    <p>Para todas as conversões envolvendo vape, assume-se um pod descartável
-      típico de 10.000 puffs.</p>
-    <table>
-      <tr><th>Parâmetro</th><th>Valor</th></tr>
-      <tr><td>Volume de juice</td><td>~20 mL</td></tr>
-      <tr><td>Concentração de nicotina (NicSalt)</td><td>20 mg/mL</td></tr>
-      <tr><td>Nicotina bruta total no pod</td><td>400 mg</td></tr>
-      <tr><td>Nicotina por puff</td><td>0,04 mg</td></tr>
-    </table>
-    <p>A concentração de 20 mg/mL é a mais comum no Brasil para pods nessa
-      faixa de puffs e foi fixada nesta calculadora. Pods de 50 mg/mL existem
-      e dobram os valores de nicotina.</p>
-    <p>Quando o vape é a categoria de origem, o usuário informa quantos puffs
-      o seu dispositivo tem e em quantos dias o consome. A nicotina por puff
-      continua sendo 0,04 mg — derivada do pod de referência (400 mg ÷ 10.000).</p>
+      <h2>3. Vape — pod descartável de 10.000 puffs</h2>
+      <p>Para todas as conversões envolvendo vape, assume-se um pod descartável
+        típico de 10.000 puffs.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Parâmetro</th><th>Valor</th></tr>
+          <tr><td>Volume de juice</td><td>~20 mL</td></tr>
+          <tr><td>Concentração de nicotina (NicSalt)</td><td>20 mg/mL</td></tr>
+          <tr><td>Nicotina bruta total no pod</td><td>400 mg</td></tr>
+          <tr><td>Nicotina por puff</td><td>0,04 mg</td></tr>
+        </table>
+      </div>
+      <p>A concentração de 20 mg/mL é a mais comum no Brasil para pods nessa
+        faixa de puffs e foi fixada nesta calculadora. Pods de 50 mg/mL existem
+        e dobram os valores de nicotina.</p>
+      <p>Quando o vape é a categoria de origem, o usuário informa quantos puffs
+        o seu dispositivo tem e em quantos dias o consome. A nicotina por puff
+        continua sendo 0,04 mg — derivada do pod de referência (400 mg ÷ 10.000).</p>
 
-    <h2>4. Fórmulas de conversão</h2>
+      <h2>4. Fórmulas de conversão</h2>
 
-    <h3>Base diária de nicotina</h3>
-    <p>Tudo é primeiro reduzido a miligramas de nicotina bruta por dia:</p>
-    <div class="formula">enrolado:        nic_dia = qtd_dia × 8 mg
+      <h3>Base diária de nicotina</h3>
+      <p>Tudo é primeiro reduzido a miligramas de nicotina bruta por dia:</p>
+      <div class="formula">enrolado:        nic_dia = qtd_dia × 8 mg
 industrializado: nic_dia = qtd_dia × 10 mg
 vape:            nic_dia = (puffs_totais ÷ dias) × 0,04 mg</div>
 
-    <h3>Conversão de frequência para base diária</h3>
-    <div class="formula">por dia    → qtd_dia = quantidade
+      <h3>Conversão de frequência para base diária</h3>
+      <div class="formula">por dia    → qtd_dia = quantidade
 por semana → qtd_dia = quantidade ÷ 7
 por mês    → qtd_dia = quantidade ÷ 30</div>
 
-    <h3>Da nicotina diária para as equivalências</h3>
-    <div class="formula">cigarros enrolados   = nic_dia ÷ 8
+      <h3>Da nicotina diária para as equivalências</h3>
+      <div class="formula">cigarros enrolados        = nic_dia ÷ 8
+pacotes de tabaco (20g)   = (cig_enrolados × 0,54) ÷ 20
 cigarros industrializados = nic_dia ÷ 10
-maços                = cigarros_industrializados ÷ 20
-pods de vape (10k)   = nic_dia ÷ 400
-puffs                = nic_dia ÷ 0,04</div>
-    <p>Os valores mensais usam um mês padrão de 30 dias
-      (<code>valor_mes = valor_dia × 30</code>).</p>
+maços                     = cig_industrializados ÷ 20
+pods de vape (10k)        = nic_dia ÷ 400
+puffs                     = nic_dia ÷ 0,04</div>
+      <p>Os valores mensais usam um mês padrão de 30 dias
+        (<code>valor_mes = valor_dia × 30</code>).</p>
 
-    <h2>5. Exemplos de referência</h2>
-    <table>
-      <tr><th>Perfil</th><th>Nicotina/mês</th><th>Maços/mês</th><th>Pods/mês</th></tr>
-      <tr><td>1 enrolado por dia</td><td>240 mg</td><td>1,2</td><td>0,6</td></tr>
-      <tr><td>1 maço industrializado por dia</td><td>6.000 mg</td><td>30</td><td>15</td></tr>
-      <tr><td>Vape 10k puffs a cada 10 dias</td><td>1.200 mg</td><td>6</td><td>3</td></tr>
-    </table>
+      <h2>5. Faixas de risco</h2>
+      <p>Após o cálculo, a calculadora classifica o consumo em uma de quatro
+        faixas, com base na nicotina bruta total por dia. A divisão é inspirada
+        na escala de dependência de Fagerström (que usa cigarros/dia)
+        convertida para mg de nicotina pelo cigarro industrializado de
+        referência (10 mg).</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Faixa</th><th>Nicotina (mg/dia)</th><th>Equivalente aproximado</th></tr>
+          <tr><td>Baixo</td><td>&lt; 100</td><td>até ~10 cigarros industrializados/dia</td></tr>
+          <tr><td>Moderado</td><td>100 – 200</td><td>~10 a 20 cig industrializados/dia</td></tr>
+          <tr><td>Alto</td><td>200 – 300</td><td>~20 a 30 cig industrializados/dia</td></tr>
+          <tr><td>Muito alto</td><td>&gt; 300</td><td>mais de 30 cig industrializados/dia</td></tr>
+        </table>
+      </div>
+      <p>As descrições por faixa cobrem duas dimensões diferentes:</p>
+      <ul>
+        <li><strong>Risco da nicotina:</strong> aplica-se a todas as formas de
+          consumo (incluindo vape) — dependência, efeito cardiovascular,
+          cerebrovascular, saúde oral, abstinência.</li>
+        <li><strong>Risco da combustão:</strong> aplica-se apenas a quem fuma
+          cigarro (enrolado ou industrializado) — câncer, doença pulmonar
+          obstrutiva, inflamação sistêmica. Esses riscos vêm da fumaça, não da
+          nicotina em si.</li>
+      </ul>
+      <p>As descrições são orientações qualitativas baseadas em literatura
+        epidemiológica geral (OMS, CDC, INCA) — não substituem avaliação
+        clínica.</p>
 
-    <h2>6. Limitações e contexto de risco</h2>
-    <p>Estes números servem para comparar <em>quantidade de nicotina</em> entre
-      formas de consumo. Eles não dizem que uma forma é "segura" — apenas
-      traduzem o consumo de uma unidade para outra. Alguns pontos importantes:</p>
-    <ul>
-      <li>A calculadora trabalha com nicotina <strong>bruta</strong>. A fração
-        absorvida pelo corpo é bem menor e varia com o padrão de tragada.</li>
-      <li>Não existe nível seguro: a fumaça do cigarro contém alcatrão,
-        monóxido de carbono e substâncias cancerígenas mesmo em doses baixas.</li>
-      <li>O vapor do vape contém um conjunto diferente de substâncias —
-        compostos como formaldeído, acroleína e traços de metais — então a
-        equivalência é só de nicotina, não de risco global.</li>
-      <li>A nicotina em sal (NicSalt) é absorvida mais rápido, o que tende a
-        favorecer a dependência.</li>
-      <li>O risco mais concreto no consumo ocasional costuma ser a escalada
-        gradual da frequência ao longo do tempo.</li>
-      <li>Os parâmetros são estimativas baseadas em médias de mercado e
-        literatura; produtos específicos variam.</li>
-    </ul>
+      <h2>6. Exemplos de referência</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Perfil</th><th>Nicotina/mês</th><th>Maços/mês</th><th>Pods/mês</th></tr>
+          <tr><td>1 enrolado por dia</td><td>240 mg</td><td>1,2</td><td>0,6</td></tr>
+          <tr><td>1 maço industrializado por dia</td><td>6.000 mg</td><td>30</td><td>15</td></tr>
+          <tr><td>Vape 10k puffs a cada 10 dias</td><td>1.200 mg</td><td>6</td><td>3</td></tr>
+        </table>
+      </div>
 
-    <a href="/" class="back-link">← Voltar para a calculadora</a>
+      <h2>7. Limitações e contexto de risco</h2>
+      <p>Estes números servem para comparar <em>quantidade de nicotina</em>
+        entre formas de consumo. Eles não dizem que uma forma é "segura" —
+        apenas traduzem o consumo de uma unidade para outra. Alguns pontos
+        importantes:</p>
+      <ul>
+        <li>A calculadora trabalha com nicotina <strong>bruta</strong>. A
+          fração absorvida pelo corpo é bem menor e varia com o padrão de
+          tragada.</li>
+        <li>Não existe nível seguro: a fumaça do cigarro contém alcatrão,
+          monóxido de carbono e substâncias cancerígenas mesmo em doses
+          baixas.</li>
+        <li>O vapor do vape contém um conjunto diferente de substâncias —
+          compostos como formaldeído, acroleína e traços de metais — então a
+          equivalência é só de nicotina, não de risco global.</li>
+        <li>A nicotina em sal (NicSalt) é absorvida mais rápido, o que tende a
+          favorecer a dependência.</li>
+        <li>O risco mais concreto no consumo ocasional costuma ser a escalada
+          gradual da frequência ao longo do tempo.</li>
+        <li>Os parâmetros são estimativas baseadas em médias de mercado e
+          literatura; produtos específicos variam.</li>
+      </ul>
+
+      <a href="/" class="back-link">← Voltar para a calculadora</a>
+    </div>
+
+    <!-- ========================== ENGLISH ========================== -->
+    <div data-lang="en" hidden>
+      <p class="kicker">How the numbers are calculated</p>
+      <h1>Methodology</h1>
+      <p>This calculator converts any form of consumption into a common unit —
+        <strong>raw nicotine in milligrams (mg)</strong> — and from there
+        re-expresses consumption in the other categories. "Raw" means the
+        total nicotine contained in the product, not the fraction actually
+        absorbed by the body.</p>
+
+      <h2>1. Rolling tobacco</h2>
+      <p>The reference is a thin hand-rolled cigarette with 1/4 paper and a
+        long filter of about 15 mm.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Parameter</th><th>Value</th></tr>
+          <tr><td>Usable tobacco length</td><td>~63 mm</td></tr>
+          <tr><td>Thin cigarette diameter</td><td>~5.5–6 mm</td></tr>
+          <tr><td>Tobacco volume (cylinder π·r²·h)</td><td>~1.55 cm³</td></tr>
+          <tr><td>Loose shredded tobacco density</td><td>~0.35 g/cm³</td></tr>
+          <tr><td>Tobacco mass per cigarette</td><td>~0.54 g</td></tr>
+          <tr><td>Nicotine content (mild natural tobacco)</td><td>~14 mg/g</td></tr>
+          <tr><td><strong>Raw nicotine per cigarette</strong></td><td><strong>8 mg</strong></td></tr>
+          <tr><td>Tobacco pouch (reference)</td><td>20 g</td></tr>
+        </table>
+      </div>
+      <p>The 8 mg figure comes from the tobacco mass (~0.54 g) times the
+        content of a light, additive-free tobacco (~14 mg/g). The average
+        reported by the CDC across all brands is higher (19.2 mg/g); here we
+        use the mild natural-tobacco band. The 20 g pouch is used to estimate
+        "pouches/month" in the result.</p>
+
+      <h2>2. Factory cigarette</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Parameter</th><th>Value</th></tr>
+          <tr><td>Raw nicotine per cigarette</td><td>10 mg (CDC average: 10.2 mg)</td></tr>
+          <tr><td>Cigarettes per pack</td><td>20</td></tr>
+          <tr><td>Raw nicotine per pack</td><td>~200 mg</td></tr>
+        </table>
+      </div>
+
+      <h2>3. Vape — 10,000-puff disposable pod</h2>
+      <p>All vape conversions assume a typical 10,000-puff disposable pod.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Parameter</th><th>Value</th></tr>
+          <tr><td>Juice volume</td><td>~20 mL</td></tr>
+          <tr><td>Nicotine concentration (NicSalt)</td><td>20 mg/mL</td></tr>
+          <tr><td>Total raw nicotine in the pod</td><td>400 mg</td></tr>
+          <tr><td>Nicotine per puff</td><td>0.04 mg</td></tr>
+        </table>
+      </div>
+      <p>The 20 mg/mL concentration is the most common in Brazil for pods in
+        this puff range and is fixed in this calculator. 50 mg/mL pods exist
+        and double the nicotine numbers.</p>
+      <p>When vape is the source category, the user enters how many puffs
+        their device has and over how many days it gets consumed. Nicotine
+        per puff remains 0.04 mg — derived from the reference pod
+        (400 mg ÷ 10,000).</p>
+
+      <h2>4. Conversion formulas</h2>
+
+      <h3>Daily nicotine baseline</h3>
+      <p>Everything is first reduced to milligrams of raw nicotine per day:</p>
+      <div class="formula">rolling:        nic_day = qty_day × 8 mg
+factory:        nic_day = qty_day × 10 mg
+vape:           nic_day = (total_puffs ÷ days) × 0.04 mg</div>
+
+      <h3>Frequency to daily baseline</h3>
+      <div class="formula">per day    → qty_day = quantity
+per week   → qty_day = quantity ÷ 7
+per month  → qty_day = quantity ÷ 30</div>
+
+      <h3>From daily nicotine to equivalences</h3>
+      <div class="formula">rolling cigarettes      = nic_day ÷ 8
+tobacco pouches (20g)   = (rolling_cig × 0.54) ÷ 20
+factory cigarettes      = nic_day ÷ 10
+packs                   = factory_cig ÷ 20
+vape pods (10k)         = nic_day ÷ 400
+puffs                   = nic_day ÷ 0.04</div>
+      <p>Monthly values use a standard 30-day month
+        (<code>value_month = value_day × 30</code>).</p>
+
+      <h2>5. Risk bands</h2>
+      <p>After the calculation, the calculator classifies consumption into
+        one of four bands, based on total raw nicotine per day. The split is
+        inspired by the Fagerström dependence scale (which uses cigarettes/day)
+        converted to mg of nicotine via the reference factory cigarette
+        (10 mg).</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Band</th><th>Nicotine (mg/day)</th><th>Approximate equivalent</th></tr>
+          <tr><td>Low</td><td>&lt; 100</td><td>up to ~10 factory cigarettes/day</td></tr>
+          <tr><td>Moderate</td><td>100 – 200</td><td>~10 to 20 factory cigarettes/day</td></tr>
+          <tr><td>High</td><td>200 – 300</td><td>~20 to 30 factory cigarettes/day</td></tr>
+          <tr><td>Very high</td><td>&gt; 300</td><td>more than 30 factory cigarettes/day</td></tr>
+        </table>
+      </div>
+      <p>Descriptions per band cover two different dimensions:</p>
+      <ul>
+        <li><strong>Nicotine-related risk:</strong> applies to every form of
+          consumption (vape included) — dependency, cardiovascular and
+          cerebrovascular effects, oral health, withdrawal.</li>
+        <li><strong>Combustion-related risk:</strong> applies only to those
+          who smoke cigarettes (rolling or factory) — cancer, obstructive
+          lung disease, systemic inflammation. These risks come from the
+          smoke, not from nicotine itself.</li>
+      </ul>
+      <p>Descriptions are qualitative guidance based on general epidemiological
+        literature (WHO, CDC, INCA) — they do not replace clinical evaluation.</p>
+
+      <h2>6. Reference examples</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Profile</th><th>Nicotine/month</th><th>Packs/month</th><th>Pods/month</th></tr>
+          <tr><td>1 rolling cigarette per day</td><td>240 mg</td><td>1.2</td><td>0.6</td></tr>
+          <tr><td>1 factory pack per day</td><td>6,000 mg</td><td>30</td><td>15</td></tr>
+          <tr><td>Vape 10k puffs every 10 days</td><td>1,200 mg</td><td>6</td><td>3</td></tr>
+        </table>
+      </div>
+
+      <h2>7. Limitations and risk context</h2>
+      <p>These numbers compare <em>nicotine quantity</em> between forms of
+        consumption. They do not say any form is "safe" — they only translate
+        consumption from one unit into another. A few important points:</p>
+      <ul>
+        <li>The calculator works with <strong>raw</strong> nicotine. The
+          fraction absorbed by the body is much smaller and varies with puff
+          pattern.</li>
+        <li>There is no safe level: cigarette smoke contains tar, carbon
+          monoxide and carcinogens even at low doses.</li>
+        <li>Vape vapor carries a different set of substances — compounds like
+          formaldehyde, acrolein and metal traces — so the equivalence is
+          only about nicotine, not overall risk.</li>
+        <li>Nicotine salt (NicSalt) is absorbed faster, which tends to favor
+          dependency.</li>
+        <li>The most concrete risk in occasional use is usually the gradual
+          escalation of frequency over time.</li>
+        <li>Parameters are estimates based on market averages and literature;
+          specific products vary.</li>
+      </ul>
+
+      <a href="/" class="back-link">← Back to the calculator</a>
+    </div>
   </main>
 
   <footer>
-    <span>Estimativas com fins informativos · não substitui orientação médica</span>
+    <span data-i18n="footer">Estimativas com fins informativos · não substitui orientação médica</span>
   </footer>
+
+  <script src="/static/app.js"></script>
 </body>
 </html>

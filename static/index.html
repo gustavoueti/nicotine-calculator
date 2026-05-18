@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLT24D22SH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-XLT24D22SH');
+  </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Calculadora de Equivalência de Nicotina</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,18 +22,29 @@
   <div class="grain"></div>
 
   <header class="topbar">
-    <span class="mark">◓ nicostack</span>
-    <nav>
-      <a href="/" class="active">Calculadora</a>
-      <a href="/metodologia">Metodologia</a>
-    </nav>
+    <div class="topbar-left">
+      <span class="mark">◓ nicotine calculator</span>
+      <nav>
+        <a href="/" class="active" data-i18n="nav_calc">Calculadora</a>
+        <a href="/metodologia" data-i18n="nav_method">Metodologia</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <label class="lang-select">
+        <span class="sr-only" data-i18n="lang_label">Idioma</span>
+        <select id="langDropdown" aria-label="Idioma">
+          <option value="pt">PT</option>
+          <option value="en">EN</option>
+        </select>
+      </label>
+    </div>
   </header>
 
   <main>
     <section class="intro">
-      <p class="kicker">Equivalência de nicotina bruta</p>
-      <h1>O que você<br>está fumando?</h1>
-      <p class="sub">Escolha o que você consome, informe a quantidade e veja
+      <p class="kicker" data-i18n="kicker_intro">Equivalência de nicotina bruta</p>
+      <h1 data-i18n="h1_title">O que você<br>está fumando?</h1>
+      <p class="sub" data-i18n="intro_sub">Escolha o que você consome, informe a quantidade e veja
         o equivalente nas outras formas — por dia e por mês.</p>
     </section>
 
@@ -32,18 +52,18 @@
     <section class="cards" id="cards">
       <button class="card" data-cat="enrolado">
         <span class="card-ico">🚬</span>
-        <span class="card-title">Tabaco enrolado</span>
-        <span class="card-desc">Cigarros que você enrola à mão</span>
+        <span class="card-title" data-i18n="cat_enrolado">Tabaco enrolado</span>
+        <span class="card-desc" data-i18n="cat_enrolado_desc">Cigarros que você enrola à mão</span>
       </button>
       <button class="card" data-cat="industrializado">
         <span class="card-ico">📦</span>
-        <span class="card-title">Cigarro industrializado</span>
-        <span class="card-desc">Cigarro de maço, comprado pronto</span>
+        <span class="card-title" data-i18n="cat_industrial">Cigarro industrializado</span>
+        <span class="card-desc" data-i18n="cat_industrial_desc">Cigarro de maço, comprado pronto</span>
       </button>
       <button class="card" data-cat="vape">
         <span class="card-ico">💨</span>
-        <span class="card-title">Vape</span>
-        <span class="card-desc">Pod descartável, contado em puffs</span>
+        <span class="card-title" data-i18n="cat_vape">Vape</span>
+        <span class="card-desc" data-i18n="cat_vape_desc">Pod descartável, contado em puffs</span>
       </button>
     </section>
 
@@ -51,21 +71,21 @@
     <section class="panel hidden" id="formPanel">
       <div class="panel-head">
         <h2 id="formTitle"></h2>
-        <button class="link-btn" id="trocarBtn">trocar categoria</button>
+        <button class="link-btn" id="trocarBtn" data-i18n="trocar">trocar categoria</button>
       </div>
 
       <!-- Formulário cigarros (enrolado / industrializado) -->
       <div class="form-block hidden" id="formCigarro">
         <label class="field">
-          <span>Quantos cigarros você fuma?</span>
-          <input type="number" id="cigQtd" min="0" step="1" placeholder="ex: 1">
+          <span data-i18n="lbl_quantos">Quantos cigarros você fuma?</span>
+          <input type="number" id="cigQtd" min="0" step="1" placeholder="ex: 1" inputmode="numeric">
         </label>
         <label class="field">
-          <span>Nesse período</span>
+          <span data-i18n="lbl_periodo">Nesse período</span>
           <select id="cigFreq">
-            <option value="dia">Por dia</option>
-            <option value="semana">Por semana</option>
-            <option value="mes">Por mês</option>
+            <option value="dia" data-i18n="freq_dia">Por dia</option>
+            <option value="semana" data-i18n="freq_semana">Por semana</option>
+            <option value="mes" data-i18n="freq_mes">Por mês</option>
           </select>
         </label>
       </div>
@@ -73,17 +93,17 @@
       <!-- Formulário vape -->
       <div class="form-block hidden" id="formVape">
         <label class="field">
-          <span>Quantos puffs tem o seu vape?</span>
-          <input type="number" id="vapePuffs" min="0" step="100" placeholder="ex: 10000">
+          <span data-i18n="lbl_vape_puffs">Quantos puffs tem o seu vape?</span>
+          <input type="number" id="vapePuffs" min="0" step="100" placeholder="ex: 10000" inputmode="numeric">
         </label>
         <label class="field">
-          <span>Em quantos dias você consome tudo?</span>
-          <input type="number" id="vapeDias" min="0" step="1" placeholder="ex: 10">
+          <span data-i18n="lbl_vape_dias">Em quantos dias você consome tudo?</span>
+          <input type="number" id="vapeDias" min="0" step="1" placeholder="ex: 10" inputmode="numeric">
         </label>
-        <p class="hint">Concentração assumida: 20 mg/mL (padrão mais comum no Brasil).</p>
+        <p class="hint" data-i18n="vape_hint">Concentração assumida: 20 mg/mL (padrão mais comum no Brasil).</p>
       </div>
 
-      <button class="calc-btn" id="calcBtn">Calcular equivalência</button>
+      <button class="calc-btn" id="calcBtn" data-i18n="btn_calc">Calcular equivalência</button>
       <p class="error hidden" id="errorMsg"></p>
     </section>
 
@@ -92,17 +112,21 @@
       <p class="kicker" id="resultKicker"></p>
       <div class="result-grid" id="resultGrid"></div>
       <p class="nic-bruta-note" id="nicBrutaNote"></p>
-      <p class="disclaimer">
+
+      <!-- Perfil de risco -->
+      <div class="risk-section" id="riskSection"></div>
+
+      <p class="disclaimer" data-i18n="disclaimer">
         Os valores representam <strong>nicotina bruta</strong> (total contida no
         produto), não a quantidade absorvida pelo corpo. São estimativas com
         fins comparativos — não há nível seguro de consumo de nicotina.
-        <a href="/metodologia">Ver metodologia →</a>
+        <a href="/metodologia" data-i18n="ver_metodologia">Ver metodologia →</a>
       </p>
     </section>
   </main>
 
   <footer>
-    <span>Estimativas com fins informativos · não substitui orientação médica</span>
+    <span data-i18n="footer">Estimativas com fins informativos · não substitui orientação médica</span>
   </footer>
 
   <script src="/static/app.js"></script>
